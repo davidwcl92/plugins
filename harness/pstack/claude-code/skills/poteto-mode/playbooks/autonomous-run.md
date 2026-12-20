@@ -1,5 +1,8 @@
 ### Autonomous run
 
+> **Fork guard (davidwcl92/plugins).** Merging into `main`/`master`/the default branch, pushing there, force-pushing, and deleting worktrees, branches or files (`rm -rf`, `git worktree remove`) are never done from this playbook without the operator's answer. Return `NEEDS_HUMAN` first. Merging into other branches is allowed.
+
+
 **You own the exit condition. Define done, then drive to it without stopping.**
 
 1. State the exit condition as a checkable predicate before the first iteration (tests green, repro fixed, all N PRs merged, pixel-diff zero).
