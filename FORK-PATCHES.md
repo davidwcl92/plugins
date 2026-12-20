@@ -13,6 +13,6 @@ Audited 2026-12-20. Re-review these files on every upstream sync.
 | `skills/poteto-mode/playbooks/{shipping,autopilot-full,worktree-cleanup,autonomous-run}.md` | Fork guard banner at the top. |
 | `skills/setup-pstack/SKILL.md` | `disable-model-invocation: true` (was the only auto-invocable skill; writes `~/.claude/rules`). |
 | `skills/guard-check/` | **New.** Per-project checklist: hooks, branch `agent/autonomo`, env ignore, credentials, default-branch protection, usage ceilings. |
-| `guard/` (repo root) | **New.** `guard.py` (PreToolUse hook: push/merge to protected branches, force-push, `gh api` merges, tamper protection, `/usage` budget gate) and `settings-snippet.json`. The live copy is under `~/.claude/pstack/`. |
+| `guard/` (repo root) | **New.** `guard.py` (PreToolUse hook: push/merge to protected branches, force-push, `gh api` merges, tamper protection, `/usage` budget gate) and `settings-snippet.json`. The live copy is under `~/.claude/pstack/`. Two one-time human approvals, created outside the agent session (valid 10 min): `approve-main` (push or merge to protected branches) and `approve-guard` (commands that touch the guard files). `guard/test_guard.py` tests both. |
 
 Not enforceable from the plugin: the GitHub ruleset (unavailable on a private repo on the free plan) and the weekly upstream check (a scheduled routine).

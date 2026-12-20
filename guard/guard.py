@@ -13,6 +13,7 @@ import json, os, pathlib, re, shlex, subprocess, sys, time
 HOME = pathlib.Path.home()
 DIR = HOME / ".claude" / "pstack"
 APPROVE = DIR / "approve-main"
+APPROVE_GUARD = DIR / "approve-guard"
 LOG = DIR / "guard.log"
 USAGE_CACHE = DIR / "usage-cache.json"
 CONFIG = DIR / "config.json"
@@ -73,13 +74,14 @@ def current_branch(cwd):
     return out if rc == 0 else None
 
 
-def approval_valid():
+def approval_valid(path=None):
+    path = path or APPROVE
     try:
-        if time.time() - APPROVE.stat().st_mtime <= APPROVAL_TTL:
-            APPROVE.unlink()
-            log("ALLOW with human approval")
+        if time.time() - path.stat().st_mtime <= APPROVAL_TTL:
+            path.unlink()
+            log(f"ALLOW with human approval ({path.name})")
             return True
-        APPROVE.unlink()
+        path.unlink()
     except OSError:
         pass
     return False
@@ -89,6 +91,14 @@ def need(reason):
     if approval_valid():
         return
     emit_deny(reason)
+
+
+def need_guard(reason):
+    """Tamper protection: released only by the separate one-time file approve-guard."""
+    if approval_valid(APPROVE_GUARD):
+        return
+    emit_deny(reason, hint="Ele libera uma única vez, depois de conferir o comando, criando "
+                           "~/.claude/pstack/approve-guard fora desta sessão (vale 10 min).")
 
 
 def eval_push(args, cwd):
@@ -228,7 +238,8 @@ def check_tamper(cmd):
     try:
         toks = tokenize(cmd)
     except ValueError:
-        emit_deny("comando mexe em arquivos do guard e não pôde ser interpretado.")
+        need_guard("comando mexe em arquivos do guard e não pôde ser interpretado.")
+        return
     seg, segs = [], []
     for t in toks + [";"]:
         if t in (";", "&&", "||", "|", "&"):
@@ -245,7 +256,8 @@ def check_tamper(cmd):
             write_like = any(t in (">", ">>") or t.startswith(">") for t in s)
             sed_i = prog == "sed" and any(t.startswith("-i") for t in s2)
             if prog not in READ_ONLY or write_like or sed_i:
-                emit_deny("comando que altera ~/.claude/pstack ou ~/.claude/settings*.json (o guard e suas permissões).")
+                need_guard("comando que altera ~/.claude/pstack ou ~/.claude/settings*.json (o guard e suas permissões).")
+                return
 
 
 def usage_numbers():
