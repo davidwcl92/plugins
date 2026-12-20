@@ -12,5 +12,7 @@ Audited 2026-12-20. Re-review these files on every upstream sync.
 | `skills/poteto-mode/SKILL.md` | Autonomy section rewritten (overrides never lift the stop list); default models Sonnet; Opus after two failed Sonnet attempts, or up front for architecture/security/auth/payments/concurrency/multi-file. |
 | `skills/poteto-mode/playbooks/{shipping,autopilot-full,worktree-cleanup,autonomous-run}.md` | Fork guard banner at the top. |
 | `skills/setup-pstack/SKILL.md` | `disable-model-invocation: true` (was the only auto-invocable skill; writes `~/.claude/rules`). |
+| `skills/guard-check/` | **New.** Per-project checklist: hooks, branch `agent/autonomo`, env ignore, credentials, default-branch protection, usage ceilings. |
+| `guard/` (repo root) | **New.** `guard.py` (PreToolUse hook: push/merge to protected branches, force-push, `gh api` merges, tamper protection, `/usage` budget gate) and `settings-snippet.json`. The live copy is under `~/.claude/pstack/`. |
 
-Not patched here (enforced outside the plugin): permission `deny/ask`, PreToolUse hooks, GitHub ruleset, budget gate, weekly upstream check.
+Not enforceable from the plugin: the GitHub ruleset (unavailable on a private repo on the free plan) and the weekly upstream check (a scheduled routine).

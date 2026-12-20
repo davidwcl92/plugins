@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 $HOME/.claude/pstack/guard.py bash", "timeout": 60}]},
+      {"matcher": "Agent|Task", "hooks": [{"type": "command", "command": "python3 $HOME/.claude/pstack/guard.py budget", "timeout": 100}]}
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(sudo *)", "Bash(rm -rf *)", "Bash(rm -fr *)", "Bash(git worktree remove *)",
+      "Bash(git push --force*)", "Bash(git push -f*)", "Bash(mise install*)", "Bash(xcrun simctl delete*)",
+      "Bash(curl *|*sh*)", "Bash(wget *|*sh*)",
+      "Edit(~/.claude/pstack/**)", "Write(~/.claude/pstack/**)",
+      "Edit(~/.claude/settings.json)", "Write(~/.claude/settings.json)"
+    ],
+    "ask": ["Bash(gh api *)", "Bash(gh pr comment *)", "Bash(gh pr create *)"]
+  }
+}
