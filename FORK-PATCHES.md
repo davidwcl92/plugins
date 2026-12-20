@@ -9,7 +9,7 @@ Audited 2026-12-20. Re-review these files on every upstream sync.
 | `skills/make-bot-ui/` | Removed (Cursor-only, `curl \| sudo sh`, open port). References removed from README, guide 09, poteto-help. |
 | `skills/poteto-mode/worker.md` | Line 7 rewritten: stop list + `NEEDS_HUMAN` protocol + untrusted-author rule (trusted login: `davidwcl92`). |
 | `skills/principle-never-block-on-the-human/SKILL.md` | Rewritten: "if a rule says call the human, call the human". |
-| `skills/poteto-mode/SKILL.md` | Autonomy section rewritten (overrides never lift the stop list); default models Sonnet, escalate to Opus. |
+| `skills/poteto-mode/SKILL.md` | Autonomy section rewritten (overrides never lift the stop list); default models Sonnet; Opus after two failed Sonnet attempts, or up front for architecture/security/auth/payments/concurrency/multi-file. |
 | `skills/poteto-mode/playbooks/{shipping,autopilot-full,worktree-cleanup,autonomous-run}.md` | Fork guard banner at the top. |
 | `skills/setup-pstack/SKILL.md` | `disable-model-invocation: true` (was the only auto-invocable skill; writes `~/.claude/rules`). |
 
